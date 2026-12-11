@@ -1,0 +1,5 @@
+.venv/
+.git/
+__pycache__/
+models/model_b_extracted_backup/
+*.ipynb

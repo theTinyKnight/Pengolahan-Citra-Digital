@@ -13,7 +13,7 @@ pengolahan citra (resize, blur, K-means, GrabCut, mask, GLCM, warna dominan HSV)
 
 ## Menjalankan secara lokal
 
-Butuh **Python 3.10–3.12** (TensorFlow belum mendukung 3.13+ di Windows).
+Butuh **Python 3.12** (versi yang sudah diuji; TensorFlow belum mendukung 3.13+ di Windows).
 
 ```bash
 py -3.12 -m venv .venv
@@ -23,6 +23,15 @@ streamlit run app.py
 ```
 
 Browser akan terbuka di http://localhost:8501.
+
+## Deploy online (Streamlit Community Cloud, gratis)
+
+1. Buka https://share.streamlit.io, login dengan GitHub.
+2. **Create app**, lalu pilih repo ini, branch `main`, file `app.py`.
+3. **Advanced settings**: pilih **Python 3.12**, lalu **Deploy**.
+
+Aplikasi gratis akan tidur bila lama tidak dibuka; buka link-nya beberapa menit sebelum demo.
+`Dockerfile` juga disediakan untuk layanan berbasis Docker (mis. Hugging Face Spaces, yang butuh PRO).
 
 ## File model
 
