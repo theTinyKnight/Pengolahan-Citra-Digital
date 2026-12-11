@@ -1,0 +1,11 @@
+# Samakan versi scikit-learn & tensorflow dengan Colab tempat model dilatih bila muncul error saat memuat model.
+streamlit>=1.36
+tensorflow>=2.16
+scikit-learn
+scikit-image
+opencv-python-headless
+numpy
+scipy
+joblib
+pandas
+pillow
