@@ -1,5 +1,5 @@
 # Samakan versi scikit-learn & tensorflow dengan Colab tempat model dilatih bila muncul error saat memuat model.
-streamlit>=1.36
+streamlit>=1.50
 tensorflow>=2.16
 scikit-learn
 scikit-image

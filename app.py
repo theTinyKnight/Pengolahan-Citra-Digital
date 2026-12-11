@@ -115,16 +115,16 @@ def show_result(title, res, fmt):
     st.markdown(f'### {label}')
     rows = [{'Peringkat': i + 1, 'Kelas': c, 'Nilai': ('–' if s is None else fmt(s))}
             for i, (c, s) in enumerate(res['ranking'])]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
     st.caption(f"Nilai = {res['score_name']} · waktu klasifikasi {res['time'] * 1000:.0f} ms")
 
 
 with tab_pred:
     left, right = st.columns([1, 2])
     with left:
-        st.image(img_rgb, caption='Citra masukan', use_container_width=True)
+        st.image(img_rgb, caption='Citra masukan', width='stretch')
         st.image(P.overlay_mask(feats['img'], feats['mask']), caption='Area makanan hasil segmentasi',
-                 use_container_width=True)
+                 width='stretch')
     with right:
         cols = st.columns(3)
         if model_a and (run_s1 or run_s2):
@@ -151,23 +151,23 @@ with tab_steps:
     st.markdown('**1. Praproses**: resize 224×224 (INTER_AREA), lalu Gaussian blur 5×5')
     c1, c2 = st.columns(2)
     c1.image(cv2.resize(img_rgb, (P.IMG_SIZE, P.IMG_SIZE), interpolation=cv2.INTER_AREA),
-             caption='Setelah resize', use_container_width=True)
-    c2.image(cv2.cvtColor(view['img'], cv2.COLOR_BGR2RGB), caption='Setelah Gaussian blur', use_container_width=True)
+             caption='Setelah resize', width='stretch')
+    c2.image(cv2.cvtColor(view['img'], cv2.COLOR_BGR2RGB), caption='Setelah Gaussian blur', width='stretch')
 
     st.markdown('**2. Segmentasi**')
     if seg_method == 'kmeans_grabcut':
         c = st.columns(4)
         if 'kmeans_labels' in s:
             c[0].image(P.kmeans_label_image(s['kmeans_labels'], s['bg_id']),
-                       caption='K-means Lab (K=3), abu-abu = klaster latar', use_container_width=True)
-            c[1].image(s['kmeans_fg'] * 255, caption='Kandidat objek dari K-means', use_container_width=True)
+                       caption='K-means Lab (K=3), abu-abu = klaster latar', width='stretch')
+            c[1].image(s['kmeans_fg'] * 255, caption='Kandidat objek dari K-means', width='stretch')
         if 'grabcut' in s:
-            c[2].image(s['grabcut'] * 255, caption='Setelah GrabCut', use_container_width=True)
-        c[3].image(view['mask'], caption='Mask akhir (morfologi + isi lubang)', use_container_width=True)
+            c[2].image(s['grabcut'] * 255, caption='Setelah GrabCut', width='stretch')
+        c[3].image(view['mask'], caption='Mask akhir (morfologi + isi lubang)', width='stretch')
     else:
         c = st.columns(2)
-        c[0].image(view['mask'], caption='Otsu saturasi + opening/closing', use_container_width=True)
-        c[1].image(P.overlay_mask(view['img'], view['mask']), caption='Overlay', use_container_width=True)
+        c[0].image(view['mask'], caption='Otsu saturasi + opening/closing', width='stretch')
+        c[1].image(P.overlay_mask(view['img'], view['mask']), caption='Overlay', width='stretch')
     if s.get('fallback'):
         st.warning(s['fallback'])
     st.caption(f"Area makanan: {view['mask'].mean() / 255 * 100:.1f}% dari citra")
@@ -177,7 +177,7 @@ with tab_steps:
     with c1:
         st.markdown('Tekstur GLCM (rata-rata 4 arah, jarak 1, 32 level, hanya area makanan)')
         st.dataframe(pd.DataFrame({'Fitur': P.GLCM_PROPS, 'Nilai': np.round(view['G'], 4)}),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width='stretch')
     with c2:
         H = view['H']
         top = np.argsort(-H)[:8]
@@ -189,7 +189,7 @@ with tab_steps:
             'Warna': ['#%02x%02x%02x' % tuple(int(x) for x in c) for c in swatch],
             'Bin (H,S,V)': [f'({a},{b},{c})' for a, b, c in zip(hb, sb, vb)],
             'Proporsi': [f'{H[i] * 100:.1f}%' for i in top]}),
-            hide_index=True, use_container_width=True)
+            hide_index=True, width='stretch')
         st.image(np.repeat(np.repeat(np.array(swatch, np.uint8)[None], 40, 0), 40, 1),
                  caption='Warna dominan (urut kiri ke kanan)')
 
@@ -199,11 +199,11 @@ with tab_eval:
     csv = RESULT_DIR / 'hasil_perbandingan.csv'
     if csv.exists():
         st.markdown('Hasil pada data uji (497 citra), dari notebook:')
-        st.dataframe(pd.read_csv(csv), hide_index=True, use_container_width=True)
+        st.dataframe(pd.read_csv(csv), hide_index=True, width='stretch')
     for name, cap in [('confusion_matrix.png', 'Confusion matrix'), ]:
         if (RESULT_DIR / name).exists():
             st.image(str(RESULT_DIR / name), caption=cap)
     for name in ['metrik_per_kelas.csv', 'perbandingan_normalisasi.csv', 'selisih_normalisasi.csv']:
         if (RESULT_DIR / name).exists():
             with st.expander(name):
-                st.dataframe(pd.read_csv(RESULT_DIR / name), hide_index=True, use_container_width=True)
+                st.dataframe(pd.read_csv(RESULT_DIR / name), hide_index=True, width='stretch')
